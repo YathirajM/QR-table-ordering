@@ -5,18 +5,11 @@ declare global {
   var prisma: PrismaClient | undefined
 }
 
-let prisma: PrismaClient | undefined
-
-if (process.env.NODE_ENV === 'production') {
-  prisma = globalThis.prisma
-} else {
-  prisma = new PrismaClient({
-    log: ['error', 'warn'],
-  })
+function getPrisma(): PrismaClient {
+  if (process.env.NODE_ENV === 'production') {
+    return globalThis.prisma ?? (globalThis.prisma = new PrismaClient({ log: ['error', 'warn'] }))
+  }
+  return globalThis.prisma ?? (globalThis.prisma = new PrismaClient({ log: ['error', 'warn'] }))
 }
 
-if (!globalThis.prisma && process.env.NODE_ENV !== 'production') {
-  globalThis.prisma = prisma
-}
-
-export { prisma }
+export const prisma = getPrisma()

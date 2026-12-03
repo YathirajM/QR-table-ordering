@@ -10,31 +10,21 @@ import { MobileMenu } from '@/components/menu/mobile-menu'
 import { CartModal } from '@/components/cart/cart-modal'
 import { CartProvider } from '@/components/cart/cart-context'
 
-interface TableData {
-  id: string
-  name: string
-  number: string
-  capacity: number
-  isActive: boolean
-}
-
-export default function QRMenuPage({ params }: { params: { token: string } }) {
+export default function QRMenuPage({ params }: { params: Promise<{ token: string }> }) {
   const [isValid, setIsValid] = useState(false)
   const [loading, setLoading] = useState(true)
-  const [tableData, setTableData] = useState<TableData | null>(null)
   const [cartOpen, setCartOpen] = useState(false)
   const router = useRouter()
 
   useEffect(() => {
-    verifyToken(params.token)
-  }, [params.token])
+    verifyToken()
+  }, [])
 
-  async function verifyToken(token: string) {
+  const verifyToken = async () => {
+    const { token } = await params
     try {
       const response = await fetch(`/api/qr/verify?token=${token}`)
       if (response.ok) {
-        const data = await response.json()
-        setTableData(data.table)
         setIsValid(true)
       }
     } catch (error) {
@@ -75,7 +65,9 @@ export default function QRMenuPage({ params }: { params: { token: string } }) {
         <MobileMenu />
 
         <RestaurantHeader />
-        <FoodDiscovery />
+        <main className="container mx-auto px-4 py-6">
+          <FoodDiscovery />
+        </main>
 
         <CartModal open={cartOpen} onClose={() => setCartOpen(false)} />
       </div>

@@ -25,6 +25,11 @@ export async function verifyTableToken(token: string, restaurantId: string): Pro
       return { tableId: '', valid: false, error: 'Missing token parts' }
     }
 
+    // Verify restaurant ID matches
+    if (tableId.split('.')[1] !== restaurantId) {
+      return { tableId: '', valid: false, error: 'Restaurant ID mismatch' }
+    }
+
     return { tableId, valid: true }
   } catch (error) {
     return { tableId: '', valid: false, error: 'Token verification failed' }

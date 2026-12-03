@@ -14,18 +14,23 @@ export async function POST(req: NextRequest) {
 
     const { tableId, items, couponCode, customerName, specialNotes, paymentMethod } = validated.data
 
-    const restaurantId = req.cookies.get('restaurant_id')?.value
-    if (!restaurantId) {
-      return NextResponse.json({ error: 'Restaurant not identified' }, { status: 401 })
-    }
+    // Get restaurant ID from cookie (admin) or from table (customer ordering)
+    let restaurantId = req.cookies.get('restaurant_id')?.value
 
     const table = await prisma.table.findUnique({
       where: { id: tableId },
       include: { restaurant: true },
     })
 
-    if (!table || table.restaurantId !== restaurantId) {
+    if (!table) {
       return NextResponse.json({ error: 'Invalid table' }, { status: 403 })
+    }
+
+    // If no restaurant_id cookie, use the table's restaurant
+    if (!restaurantId) {
+      restaurantId = table.restaurantId
+    } else if (table.restaurantId !== restaurantId) {
+      return NextResponse.json({ error: 'Invalid table for this restaurant' }, { status: 403 })
     }
 
     let subtotal = 0
@@ -85,10 +90,10 @@ export async function POST(req: NextRequest) {
       if (coupon) {
         if (coupon.type === 'PERCENTAGE') {
           const discountAmount = subtotal * (coupon.value / 100)
-          if (discountAmount <= coupon.maxDiscount) {
-            discount = discountAmount
-          } else if (coupon.maxDiscount) {
+          if (coupon.maxDiscount && discountAmount > coupon.maxDiscount) {
             discount = coupon.maxDiscount
+          } else {
+            discount = discountAmount
           }
         } else {
           discount = Math.min(coupon.value, subtotal)
@@ -108,7 +113,7 @@ export async function POST(req: NextRequest) {
         specialNotes,
         orderNumber,
         items: {
-          create: orderItems.map((item, idx) => ({
+          create: orderItems.map((item) => ({
             productId: item.productId,
             quantity: item.quantity,
             price: item.price,
@@ -134,7 +139,7 @@ export async function POST(req: NextRequest) {
         items: {
           include: {
             product: true,
-            customizations: { include: { variant: true, addOn: true } },
+            customizations: { include: { variant: true } },
           },
         },
       },

@@ -2,8 +2,8 @@ import './globals.css'
 import { Toaster } from '@/components/ui/toaster'
 
 export const metadata = {
-  title: 'Urban Plate - Premium Dining Experience',
-  description: 'Scan, Order, Enjoy - Premium Dining at Urban Plate',
+  title: 'THE URBAN PLATE - Premium Dining Experience',
+  description: 'Scan, Order, Enjoy - Premium Dining at THE URBAN PLATE',
 }
 
 export default function RootLayout({
@@ -12,7 +12,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
+    <html lang="en" className="dark">
       <body className="min-h-screen bg-background font-sans antialiased">
         {children}
         <Toaster />

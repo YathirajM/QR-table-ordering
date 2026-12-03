@@ -2,6 +2,8 @@
 @tailwind components;
 @tailwind utilities;
 
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
 @layer base {
   :root {
     --background: 0 0% 100%;
@@ -10,54 +12,147 @@
     --card-foreground: 222.2 84% 4.9%;
     --popover: 0 0% 100%;
     --popover-foreground: 222.2 84% 4.9%;
-    --primary: 262.1 83.3% 57.8%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 84% 4.9%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 84% 4.9%;
+    --primary: 39 67% 59%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 39 30% 92%;
+    --secondary-foreground: 39 30% 15%;
+    --muted: 39 30% 92%;
+    --muted-foreground: 39 15% 45%;
+    --accent: 39 30% 92%;
+    --accent-foreground: 39 30% 15%;
     --destructive: 0 84.3% 60.2%;
     --destructive-foreground: 210 40% 98%;
-    --border: 210 40% 96.1%;
-    --input: 210 40% 96.1%;
-    --ring: 262.1 83.3% 57.8%;
+    --border: 39 30% 85%;
+    --input: 39 30% 85%;
+    --ring: 39 67% 59%;
     --radius: 0.5rem;
+
+    /* Luxury fonts */
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'DM Sans', system-ui, sans-serif;
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 262.1 83.3% 57.8%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 84% 4.9%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 84% 4.9%;
+    --background: 0 0% 3.5%;
+    --foreground: 39 30% 96%;
+    --card: 0 0% 5%;
+    --card-foreground: 39 30% 96%;
+    --popover: 0 0% 5%;
+    --popover-foreground: 39 30% 96%;
+    --primary: 39 67% 59%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 39 30% 96%;
+    --muted: 0 0% 10%;
+    --muted-foreground: 39 15% 60%;
+    --accent: 0 0% 10%;
+    --accent-foreground: 39 30% 96%;
     --destructive: 0 84.3% 60.2%;
     --destructive-foreground: 210 40% 98%;
-    --border: 210 40% 96.1%;
-    --input: 210 40% 96.1%;
-    --ring: 262.1 83.3% 57.8%;
-  }
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
+    --ring: 39 67% 59%;
 
-  font-family: var(--font-sans);
+    /* Luxury fonts */
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'DM Sans', system-ui, sans-serif;
+  }
 }
 
-body {
-  color: hsl(var(--foreground));
-  background-color: hsl(var(--background));
-  font-family: Arial, Helvetica, sans-serif;
-  line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Luxury button variants */
+  .btn-luxury-primary {
+    @apply relative px-6 py-3 font-display text-lg font-medium text-luxury-midnight bg-gradient-to-r from-luxury-gold to-luxury-gold-metallic rounded-lg overflow-hidden transition-all duration-300 hover:shadow-gold-lg focus:outline-none focus:ring-2 focus:ring-luxury-gold focus:ring-offset-2 focus:ring-offset-luxury-midnight;
+  }
+
+  .btn-luxury-primary::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-r from-luxury-gold-metallic to-luxury-gold opacity-0 transition-opacity duration-300;
+  }
+
+  .btn-luxury-primary:hover::before {
+    @apply opacity-100;
+  }
+
+  .btn-luxury-primary span {
+    @apply relative z-10;
+  }
+
+  .btn-luxury-outline {
+    @apply relative px-6 py-3 font-display text-lg font-medium text-luxury-gold border border-luxury-gold rounded-lg transition-all duration-300 hover:bg-luxury-gold hover:text-luxury-midnight focus:outline-none focus:ring-2 focus:ring-luxury-gold focus:ring-offset-2 focus:ring-offset-luxury-midnight;
+  }
+
+  .btn-luxury-ghost {
+    @apply px-4 py-2 font-sans text-sm font-medium text-luxury-muted transition-colors hover:text-luxury-gold hover:bg-luxury-surface rounded-lg;
+  }
+
+  /* Luxury card */
+  .card-luxury {
+    @apply bg-luxury-surface border border-luxury-charcoal rounded-xl overflow-hidden transition-all duration-300 hover:border-luxury-gold/30 hover:shadow-elegant;
+  }
+
+  .card-luxury-elevated {
+    @apply bg-luxury-surface border border-luxury-charcoal rounded-xl shadow-elegant;
+  }
+
+  /* Luxury input */
+  .input-luxury {
+    @apply w-full px-4 py-3 bg-luxury-charcoal border border-luxury-charcoal rounded-lg text-luxury-ivory placeholder-luxury-muted transition-all duration-200 focus:border-luxury-gold focus:outline-none focus:ring-2 focus:ring-luxury-gold/20;
+  }
+
+  /* Gold divider */
+  .divider-gold {
+    @apply h-px bg-gradient-to-r from-transparent via-luxury-gold to-transparent;
+  }
+
+  /* Section container */
+  .section-luxury {
+    @apply container mx-auto px-4 sm:px-6 lg:px-8;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-delay-100 {
+    animation-delay: 100ms;
+  }
+
+  .animate-delay-200 {
+    animation-delay: 200ms;
+  }
+
+  .animate-delay-300 {
+    animation-delay: 300ms;
+  }
+
+  .animate-delay-400 {
+    animation-delay: 400ms;
+  }
+
+  .animate-delay-500 {
+    animation-delay: 500ms;
+  }
 }
 
 *highlight* {
@@ -134,7 +229,7 @@ h6 {
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
-  border: 0;
+  border: 0
 }
 
 [data-state=active],
@@ -153,29 +248,5 @@ h6 {
     animation-duration: 1s;
     animation-iteration-count: 1;
     transition-duration: 300ms;
-  }
-}
-
-@media (prefers-color-scheme: light) {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-    --primary: 262.1 83.3% 57.8%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 84% 4.9%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 84% 4.9%;
-    --destructive: 0 84.3% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 210 40% 96.1%;
-    --input: 210 40% 96.1%;
-    --ring: 262.1 83.3% 57.8%;
   }
 }

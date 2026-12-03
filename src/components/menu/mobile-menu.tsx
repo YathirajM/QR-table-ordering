@@ -1,11 +1,10 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import Link from 'next/link'
-import { Menu, X, Search, ShoppingCart, MapPin, Clock, User, Home, Star, Utensils, Beer, Cake, Leaf, Soup, Coffee } from 'lucide-react'
+import { Menu, X, Search, ShoppingCart, MapPin, Home, Star, Utensils, Cake, Coffee } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
-import { cn } from '@/lib/utils-classes'
 
 const menuItems = [
   { href: '/', label: 'Home', icon: Home },

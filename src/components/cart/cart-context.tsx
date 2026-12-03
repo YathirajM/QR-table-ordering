@@ -33,6 +33,7 @@ interface CartContextType extends Cart {
   clearCart: () => void
   applyCoupon: (code: string, discount: number) => void
   removeCoupon: () => void
+  couponCode: string | null
 }
 
 const CartContext = createContext<CartContextType | null>(null)
@@ -94,17 +95,19 @@ export function CartProvider({ children }: { children: ReactNode }) {
         newItems = [...prev.items, { ...newItem, quantity }]
       }
 
-      const totals = calculateTotals(newItems, cart.discount)
+      const totals = calculateTotals(newItems, couponDiscount)
       return { ...totals, items: newItems, discount: couponDiscount }
     })
+    toast.success('Added to cart')
   }
 
   const removeItem = (productId: string) => {
     setCart(prev => {
       const items = prev.items.filter(item => item.productId !== productId)
-      const totals = calculateTotals(items, cart.discount)
-      return { ...totals, items }
+      const totals = calculateTotals(items, couponDiscount)
+      return { ...totals, items, discount: couponDiscount }
     })
+    toast.success('Removed from cart')
   }
 
   const updateQuantity = (productId: string, quantity: number) => {
@@ -117,8 +120,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
       const items = prev.items.map(item =>
         item.productId === productId ? { ...item, quantity } : item
       )
-      const totals = calculateTotals(items, cart.discount)
-      return { ...totals, items }
+      const totals = calculateTotals(items, couponDiscount)
+      return { ...totals, items, discount: couponDiscount }
     })
   }
 
@@ -150,12 +153,12 @@ export function CartProvider({ children }: { children: ReactNode }) {
     setCouponDiscount(0)
     setCart(prev => {
       const totals = calculateTotals(prev.items, 0)
-      return { ...totals }
+      return { ...totals, items: prev.items, discount: 0 }
     })
   }
 
   return (
-    <CartContext.Provider value={{ ...cart, addItem, removeItem, updateQuantity, clearCart, applyCoupon, removeCoupon }}>
+    <CartContext.Provider value={{ ...cart, addItem, removeItem, updateQuantity, clearCart, applyCoupon, removeCoupon, couponCode }}>
       {children}
     </CartContext.Provider>
   )
