@@ -27,3 +27,4 @@ next-env.d.ts
 
 # video frames and design scratch
 /video-frames/
+.vercel
