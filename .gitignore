@@ -1,44 +1,29 @@
-# Dependencies
-node_modules/
+# dependencies
+/node_modules
 
-# Production
-.next/
-.out/
-.vercel/
+# next.js
+/.next/
+/out/
 
-# Environment files
-.env
-.env.local
-.env.production
-.env.development
-*.env.local
-*.env.production.local
-*.env.test.local
+# production
+/build
 
-# Debug
+# misc
+.DS_Store
+*.pem
+
+# debug
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-pnpm-debug.log*
 
-# OS
-.DS_Store
-Thumbs.db
+# local env files
+.env*.local
+.env
 
-# IDE
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
+# typescript
+*.tsbuildinfo
+next-env.d.ts
 
-# Database
-.prisma/
-
-# Logs
-*.log
-
-# Temporary
-tmp/
-temp/
-.vercel
+# video frames and design scratch
+/video-frames/
