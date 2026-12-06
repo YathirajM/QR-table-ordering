@@ -10,8 +10,11 @@ const inter = Inter({
 });
 
 export const metadata = {
-  title: 'Luxury Dine - Premium Restaurant Management',
-  description: 'Premium restaurant management platform for fine dining establishments',
+  title: 'Luxury Dine | Premium QR Table Ordering & Restaurant Platform',
+  description: 'Experience next-generation fine dining QR ordering, KDS, and restaurant management.',
+  icons: {
+    icon: '/favicon.ico',
+  },
 };
 
 export default function RootLayout({
@@ -25,7 +28,7 @@ export default function RootLayout({
       <body className={`${inter.variable} font-body antialiased`}>
         <ThemeProvider
           attribute="class"
-          defaultTheme="light"
+          defaultTheme="dark"
           enableSystem
           disableTransitionOnChange
         >

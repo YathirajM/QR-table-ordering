@@ -6,6 +6,9 @@
   * {
     border-color: #e2e8f0;
   }
+  .dark * {
+    border-color: #1e293b;
+  }
 
   body {
     background-color: #ffffff;
@@ -15,6 +18,11 @@
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  .dark body {
+    background-color: #090d16;
+    color: #f8fafc;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -36,9 +44,13 @@
     box-shadow: 0 6px 20px rgba(230, 179, 0, 0.4);
   }
   .glass-card {
-    @apply bg-white/95 backdrop-blur-xs;
+    @apply bg-white/95 backdrop-blur-xs dark:bg-slate-900/90 dark:text-slate-100;
     border: 1px solid #e2e8f0;
     border-radius: 16px;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  }
+  .dark .glass-card {
+    border: 1px solid #1e293b;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
   }
 }
