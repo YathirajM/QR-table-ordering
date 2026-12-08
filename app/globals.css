@@ -11,46 +11,21 @@
   }
 
   body {
-    background-color: #ffffff;
-    color: #1e293b;
-    font-family: 'Inter', sans-serif;
-    font-size: 16px;
-    line-height: 1.5;
+    background-color: #000000;
+    color: #ffffff;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
-
   .dark body {
-    background-color: #090d16;
-    color: #f8fafc;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
-  }
-}
-
-@layer utilities {
-  .btn-gold {
-    @apply bg-gold-500 text-white font-medium rounded-full transition-all duration-300;
-    box-shadow: 0 4px 15px rgba(230, 179, 0, 0.3);
-  }
-  .btn-gold:hover {
-    @apply transform -translate-y-1;
-    box-shadow: 0 6px 20px rgba(230, 179, 0, 0.4);
+    background-color: #000000;
+    color: #ffffff;
   }
   .glass-card {
-    @apply bg-white/95 backdrop-blur-xs dark:bg-slate-900/90 dark:text-slate-100;
-    border: 1px solid #e2e8f0;
-    border-radius: 16px;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    @apply bg-zinc-900/90 backdrop-blur-md;
+    border: 1px solid #333;
+    border-radius: 0px;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
   }
-  .dark .glass-card {
-    border: 1px solid #1e293b;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-  }
-}
