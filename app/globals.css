@@ -23,9 +23,13 @@
     background-color: #000000;
     color: #ffffff;
   }
+}
+
+@layer utilities {
   .glass-card {
     @apply bg-zinc-900/90 backdrop-blur-md;
     border: 1px solid #333;
     border-radius: 0px;
     box-shadow: 0 0 20px rgba(255, 255, 255, 0.05);
   }
+}
